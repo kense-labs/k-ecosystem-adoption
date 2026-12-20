@@ -1,7 +1,7 @@
 namespace ecosystem_adoption;
 
 import std;
-import .internal.core;
+import .internal.ecosystem_adoption_core;
 
 struct AdoptionStats {
     ok:               bool = false,
@@ -24,7 +24,7 @@ fn count_consumers(consumers: const i64[:], pkgs: const i64[:], n: i64, target_p
         if consumers[i] <= 0 || pkgs[i] <= 0 {
             return AdoptionStats { ok: false, rc: 1, .. };
         }
-        if pkgs[i] == target_pkg && consumers[i] != target_pkg && !core::seen_c(uniq[..], ucnt, consumers[i]) {
+        if pkgs[i] == target_pkg && consumers[i] != target_pkg && !ecosystem_adoption_core::seen_c(uniq[..], ucnt, consumers[i]) {
             uniq[ucnt] = consumers[i];
             ucnt += 1;
         }

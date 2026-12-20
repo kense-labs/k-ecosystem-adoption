@@ -1,4 +1,4 @@
-namespace core;
+namespace ecosystem_adoption_core;
 
 import std;
 
