@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `c5cc311f6c0bcaae08d6ffa6b5e43e05a447499d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9acadb06f29fe7cbd1d25ee326ccdbcbaa541e87`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为下游消费方引用去重统计器，按 (consumer_id, pkg_id) 去重统计指定目标库的独立下游引用仓库数，排除自引用。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 6 个，为假的有 10 个。
 - 输入边界为重复引用、自引用排除与目标包过滤共 16 组下游引用统计验证。
-- 契约文件 SHA-256 为 `ec61e22a01b6bb1f09ebf3b11e0856318b3d90708fda16ab1b5066ea6916f4ee`。
+- 契约文件 SHA-256 为 `8b4af7b70d5f7cd694aa91c657e033def80113317f685fdae1de912bffa1b405`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if pkgs[i] == target_pkg && consumers[i] != target_pkg && !core::seen_c(uniq[..], ucnt, consumers[i]) {` 改为 `        if pkgs[i] == target_pkg && !core::seen_c(uniq[..], ucnt, consumers[i]) {` 后，第 10 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if pkgs[i] == target_pkg && consumers[i] != target_pkg && !ecosystem_adoption_core::seen_c(uniq[..], ucnt, consumers[i]) {` 改为 `        if pkgs[i] == target_pkg && !ecosystem_adoption_core::seen_c(uniq[..], ucnt, consumers[i]) {` 后，第 10 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

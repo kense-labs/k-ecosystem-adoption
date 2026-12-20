@@ -1,6 +1,6 @@
 # k-ecosystem-adoption
 
-K1999 · 下游引用统计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1999 · 下游引用统计 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 下游消费方引用去重统计器，按 (consumer_id, pkg_id) 去重统计指定目标库的独立下游引用仓库数，排除自引用。
 
@@ -11,7 +11,7 @@ K1999 · 下游引用统计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ecosystem_adoption;`：
 
 ```sh
-k add kense-labs/k-ecosystem-adoption --version "^0.1.0"
+k add kense-labs/k-ecosystem-adoption --version "^0.1.1"
 k lock
 k audit
 ```
