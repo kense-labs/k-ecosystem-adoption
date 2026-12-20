@@ -1,0 +1,8 @@
+{
+  "scope": "下游消费方引用去重统计器，按 (consumer_id, pkg_id) 去重统计指定目标库的独立下游引用仓库数，排除自引用。",
+  "domain": "重复引用、自引用排除与目标包过滤共 16 组下游引用统计验证。",
+  "mutant": [
+    "        if pkgs[i] == target_pkg && consumers[i] != target_pkg && !core::seen_c(uniq[..], ucnt, consumers[i]) {",
+    "        if pkgs[i] == target_pkg && !core::seen_c(uniq[..], ucnt, consumers[i]) {"
+  ]
+}
